@@ -1,0 +1,250 @@
+/* ============================================
+   GUARDLINK — Glassmorphism & Animation System
+   ============================================ */
+
+/* --- Glass Panel Base --- */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* --- Scroll Animations --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered delays for feature cards */
+.features-grid .animate-on-scroll:nth-child(1) { transition-delay: 0s; }
+.features-grid .animate-on-scroll:nth-child(2) { transition-delay: 0.12s; }
+.features-grid .animate-on-scroll:nth-child(3) { transition-delay: 0.24s; }
+
+/* --- Page Transitions --- */
+#landing-page {
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+#landing-page.dimmed {
+    filter: blur(2px);
+}
+
+#landing-page.hidden {
+    display: none !important;
+}
+
+#dashboard-page {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+#dashboard-page.active {
+    opacity: 1;
+}
+
+/* --- Hover Lift Effect --- */
+.hover-lift {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Input Glow Animation --- */
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+    50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.08); }
+}
+
+.form-input:focus {
+    animation: glow-pulse 2s ease-in-out infinite;
+    border-color: var(--accent);
+}
+
+/* --- Shimmer Effect (for loading states) --- */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* --- Floating Animation (for decorative elements) --- */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.float-animation {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* --- Gradient Shift Animation (for CTA buttons) --- */
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1, #4f46e5);
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca, #4f46e5, #4338ca);
+    background-size: 200% 200%;
+}
+
+/* --- Scale In (for modals etc.) --- */
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* --- Notification Pulse --- */
+@keyframes notification-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.notification-dot {
+    animation: notification-pulse 2s ease-in-out infinite;
+}
+
+/* --- KPI Counter Animation (handled via JS, but transition helps) --- */
+.kpi-value {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Chart Bar Entrance --- */
+.chart-bar {
+    height: 0;
+    transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Alert Card Hover Motion --- */
+.alert-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.alert-card:hover {
+    transform: translateX(4px);
+}
+
+/* --- Slots Progress Bar Animation --- */
+.slots-fill {
+    width: 0%;
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slots-fill.animated {
+    /* Width set via inline style */
+}
+
+/* --- Sidebar Link Active Indicator --- */
+.sidebar-link.active {
+    position: relative;
+}
+
+.sidebar-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    border-radius: 0 4px 4px 0;
+    background: var(--accent);
+}
+
+/* --- Mobile Sidebar Overlay --- */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 45;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.sidebar-backdrop.active {
+    display: block;
+    opacity: 1;
+}
+
+/* --- Subtle Grid Background Pattern --- */
+#landing-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(79, 70, 229, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 70, 229, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#landing-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* --- Selection Color --- */
+::selection {
+    background: var(--accent-light);
+    color: var(--accent);
+}
